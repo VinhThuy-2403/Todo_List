@@ -5,8 +5,9 @@ import TaskForm from '../components/TaskForm';
 import TaskList from '../components/TaskList';
 import Pagination from '../components/Pagination';
 
-// Số lỗ spiral trên đầu sổ
-const SPIRAL_COUNT = 9;
+// Số lỗ spiral: 5 trên mobile, 9 trên desktop
+const SPIRAL_COUNT_MOBILE = 5;
+const SPIRAL_COUNT        = 9;
 
 /**
  * Toast notification component
@@ -97,27 +98,30 @@ function TodoPage() {
         >
           {/* ── Spiral binding header ──────────────────────── */}
           <div
-            className="relative flex items-center justify-between px-6 py-4"
+            className="relative flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4"
             style={{
               background: 'linear-gradient(135deg, #2d6a57 0%, #3d856c 50%, #52b788 100%)',
             }}
           >
-            {/* Spiral holes */}
-            <div className="flex items-center gap-4 flex-1 justify-center">
+            {/* Spiral holes — 5 trên mobile, 9 trên desktop */}
+            <div className="flex items-center gap-3 sm:gap-4 flex-1 justify-center">
               {Array.from({ length: SPIRAL_COUNT }).map((_, i) => (
-                <div key={i} className="spiral-hole" />
+                <div
+                  key={i}
+                  className={`spiral-hole ${i >= SPIRAL_COUNT_MOBILE ? 'hidden sm:block' : ''}`}
+                />
               ))}
             </div>
 
             {/* Progress pill (absolute) */}
-            <div className="absolute right-5 top-1/2 -translate-y-1/2 flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1.5">
-              <div className="w-16 h-1.5 bg-white/30 rounded-full overflow-hidden">
+            <div className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 sm:gap-2 bg-white/20 backdrop-blur-sm rounded-full px-2 sm:px-3 py-1 sm:py-1.5">
+              <div className="w-12 sm:w-16 h-1.5 bg-white/30 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-white rounded-full transition-all duration-500"
                   style={{ width: globalStats.total ? `${(globalStats.completed / globalStats.total) * 100}%` : '0%' }}
                 />
               </div>
-              <span className="text-xs text-white font-medium">
+              <span className="text-xs text-white font-medium whitespace-nowrap">
                 {globalStats.completed}/{globalStats.total}
               </span>
             </div>

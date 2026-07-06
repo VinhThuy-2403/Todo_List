@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # 1. Cơ sở dữ liệu MySQL
+  db:
+    image: mysql:8.0
+    container_name: todo_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: todolist
+      MYSQL_ROOT_PASSWORD: 123456
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # 2. Server Backend (NodeJS/Express)
+  backend:
+    build: ./back-end
+    container_name: todo_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=todolist
+      - DB_USER=root
+      - DB_PASSWORD=123456
+    depends_on:
+      - db
+
+  # 3. Client Frontend (React/Vite)
+  frontend:
+    build:
+      context: ./front-end
+      args:
+        # URL của API backend để frontend kết nối (trỏ vào localhost:5000 ở phía client trình duyệt)
+        - VITE_API_URL=http://localhost:5000/api/v1
+    container_name: todo_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
