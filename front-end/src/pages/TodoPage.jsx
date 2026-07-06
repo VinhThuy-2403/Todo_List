@@ -193,6 +193,8 @@ function TodoPage() {
               onToggle={toggleTask}
               onEdit={handleEdit}
               onDelete={deleteTask}
+              page={pagination.page}
+              limit={pagination.limit}
             />
           </div>
 
@@ -211,7 +213,7 @@ function TodoPage() {
             <span className="text-xs text-forest-400">
               {totalCount === 0
                 ? 'Không có task nào'
-                : `${totalCount} task · trang ${page}/${pagination.totalPages}`
+                : `${totalCount} task · trang ${pagination.page}/${pagination.totalPages}`
               }
             </span>
             <div className="flex gap-1">

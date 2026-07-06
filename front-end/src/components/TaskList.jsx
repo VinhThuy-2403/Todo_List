@@ -8,7 +8,7 @@ import TaskItem from './TaskItem';
  * Trước đây, setTimeout(280ms) capture `tasks` CŨ → sau khi API trả về tasks
  * mới đúng, timer vẫn ghi đè lại bằng tasks cũ → hiển thị ngược filter.
  */
-function TaskList({ tasks, loading, filter, search, onToggle, onEdit, onDelete }) {
+function TaskList({ tasks, loading, filter, search, onToggle, onEdit, onDelete, page = 1, limit = 15 }) {
   const [isFlipping, setIsFlipping] = useState(false);
   const prevFilterRef  = useRef(filter);
   const prevSearchRef  = useRef(search);
@@ -136,16 +136,20 @@ function TaskList({ tasks, loading, filter, search, onToggle, onEdit, onDelete }
         ) : tasks.length === 0 ? (
           renderEmpty()
         ) : (
-          tasks.map((task, index) => (
-            <TaskItem
-              key={task.id}
-              task={task}
-              index={index}
-              onToggle={onToggle}
-              onEdit={onEdit}
-              onDelete={onDelete}
-            />
-          ))
+          tasks.map((task, index) => {
+            const absoluteIndex = (page - 1) * limit + index;
+            return (
+              <TaskItem
+                key={task.id}
+                task={task}
+                index={index}
+                displayNumber={absoluteIndex + 1}
+                onToggle={onToggle}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
+            );
+          })
         )}
       </div>
     </div>

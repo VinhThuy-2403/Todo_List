@@ -4,7 +4,7 @@ import { useState, memo } from 'react';
  * Một dòng task theo kiểu lined notebook.
  * @param {{ task: object, onToggle: fn, onEdit: fn, onDelete: fn }} props
  */
-const TaskItem = memo(function TaskItem({ task, onToggle, onEdit, onDelete, index }) {
+const TaskItem = memo(function TaskItem({ task, onToggle, onEdit, onDelete, index, displayNumber }) {
   const [deleting, setDeleting]   = useState(false);
   const [toggling, setToggling]   = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -59,7 +59,7 @@ const TaskItem = memo(function TaskItem({ task, onToggle, onEdit, onDelete, inde
     >
       {/* Line number (decorative) */}
       <span className="hidden sm:block text-[10px] text-parchment-400 font-mono w-5 text-right mt-1 flex-shrink-0 select-none">
-        {String(index + 1).padStart(2, '0')}
+        {String(displayNumber).padStart(2, '0')}
       </span>
 
       {/* Checkbox */}
