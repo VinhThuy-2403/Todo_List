@@ -2,6 +2,8 @@
 
 Một ứng dụng Todo List được thiết kế độc đáo theo phong cách **sổ tay lò xo (spiral notebook)**, hiệu ứng lật trang 3D mượt mà, giao diện thân thiện tối ưu cho cả máy tính và điện thoại.
 
+🔗 **Link Demo:** [https://todo-list-lvt.netlify.app/](https://todo-list-lvt.netlify.app/)
+
 ---
 
 ## 🛠️ Công nghệ sử dụng (Tech Stack)
@@ -20,8 +22,12 @@ Một ứng dụng Todo List được thiết kế độc đáo theo phong cách
 * **Validation:** Express Validator (xác thực dữ liệu chặt chẽ)
 
 ### **DevOps & Deployment**
-* **Containerization:** Docker & Docker Compose
-* **Web Server (Production Front-end):** Nginx (tối ưu hóa phân phối file tĩnh)
+* **Database Cloud:** Aiven.io (MySQL Managed Service)
+* **Backend Hosting:** Render.com (Web Service)
+* **Frontend Hosting:** Netlify (Continuous Deployment)
+* **Keep-alive Monitor:** UptimeRobot (giữ server luôn thức giấc)
+* **Containerization:** Docker & Docker Compose (cho môi trường local/self-host)
+* **Web Server (Docker environment):** Nginx (tối ưu hóa phân phối file tĩnh)
 
 ---
 
